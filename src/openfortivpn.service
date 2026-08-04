@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenFortiVPN SAML connection
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/openfortivpn-saml
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

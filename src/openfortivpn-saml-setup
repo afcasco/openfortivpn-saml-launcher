@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+GROUP="openfortivpn-saml"
+
+if [[ $EUID -eq 0 ]]; then
+    echo "Ejecuta este comando como usuario normal, no con sudo." >&2
+    exit 1
+fi
+
+if ! getent group "$GROUP" >/dev/null; then
+    echo "No existe el grupo $GROUP. Reinstala el paquete." >&2
+    exit 1
+fi
+
+if ! id -nG "$USER" | tr ' ' '\n' | grep -qx "$GROUP"; then
+    echo "Añadiendo $USER al grupo $GROUP..."
+    sudo usermod -aG "$GROUP" "$USER"
+
+    cat <<'EOF'
+
+Usuario añadido correctamente.
+
+Cierra sesión y vuelve a entrar para aplicar la nueva pertenencia al grupo.
+
+Después, configura Custom Command Toggle con:
+
+  Label:
+    SAML VPN
+
+  Turn On Command:
+    /usr/bin/vpn-toggle start
+
+  Turn Off Command:
+    /usr/bin/vpn-toggle stop
+
+  Check Status Command:
+    /usr/bin/vpn-toggle status
+
+  Check Status Search Term:
+    dejar vacío
+
+  Icon:
+    network-vpn-symbolic
+EOF
+
+    exit 0
+fi
+
+systemctl --user daemon-reload
+
+cat <<'EOF'
+Configuración preparada.
+
+Custom Command Toggle:
+
+  Label:
+    SAML VPN
+
+  Turn On Command:
+    /usr/bin/vpn-toggle start
+
+  Turn Off Command:
+    /usr/bin/vpn-toggle stop
+
+  Check Status Command:
+    /usr/bin/vpn-toggle status
+
+  Check Status Search Term:
+    dejar vacío
+
+  Icon:
+    network-vpn-symbolic
+EOF

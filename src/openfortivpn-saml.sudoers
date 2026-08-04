@@ -1,0 +1,1 @@
+%openfortivpn-saml ALL=(root) NOPASSWD: /usr/local/bin/openfortivpn, /usr/bin/openfortivpn

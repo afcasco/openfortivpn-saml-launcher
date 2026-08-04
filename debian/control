@@ -1,0 +1,19 @@
+Source: openfortivpn-saml-launcher
+Section: net
+Priority: optional
+Maintainer: Alex Fernandez <afcasco@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: openfortivpn-saml-launcher
+Architecture: all
+Depends: ${misc:Depends}, sudo, systemd, xdg-utils
+Recommends: gnome-shell-extension-manager
+Description: Integración SAML y toggle de GNOME para OpenFortiVPN
+ Proporciona un lanzador SAML que abre automáticamente el navegador,
+ un servicio systemd de usuario y comandos para integrar OpenFortiVPN
+ con un interruptor en los ajustes rápidos de GNOME.
+ .
+ Requiere una instalación funcional de openfortivpn en
+ /usr/local/bin/openfortivpn.

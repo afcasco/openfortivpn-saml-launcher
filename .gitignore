@@ -1,0 +1,11 @@
+.idea/
+*.iml
+
+debian/.debhelper/
+debian/openfortivpn-saml-launcher/
+debian/debhelper-build-stamp
+debian/files
+
+*.deb
+*.buildinfo
+*.changes

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SERVICE="openfortivpn.service"
+
+case "${1:-}" in
+    start)
+        systemctl --user start "$SERVICE"
+        ;;
+
+    stop)
+        systemctl --user stop "$SERVICE"
+        ;;
+
+    status)
+        systemctl --user is-active --quiet "$SERVICE"
+        ;;
+
+    toggle)
+        if systemctl --user is-active --quiet "$SERVICE"; then
+            systemctl --user stop "$SERVICE"
+        else
+            systemctl --user start "$SERVICE"
+        fi
+        ;;
+
+    *)
+        echo "Uso: vpn-toggle {start|stop|status|toggle}" >&2
+        exit 2
+        ;;
+esac

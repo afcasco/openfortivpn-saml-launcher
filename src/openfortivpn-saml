@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/openfortivpn/config"
+
+if [[ ! -r "$CONFIG" ]]; then
+    printf 'No se puede leer la configuración: %s\n' "$CONFIG" >&2
+    exit 1
+fi
+
+if ! grep -Eq '^[[:space:]]*host[[:space:]]*=' "$CONFIG"; then
+    printf 'La configuración no contiene el parámetro obligatorio "host": %s\n' \
+        "$CONFIG" >&2
+    exit 1
+fi
+
+if ! grep -Eq '^[[:space:]]*username[[:space:]]*=' "$CONFIG"; then
+    printf 'Aviso: la configuración no contiene "username".\n' >&2
+    printf 'Puede ser válido si el servidor SAML no lo requiere.\n' >&2
+fi
+
+OPENFORTIVPN="$(command -v openfortivpn || true)"
+
+if [[ -z "$OPENFORTIVPN" || ! -x "$OPENFORTIVPN" ]]; then
+    printf 'No se ha encontrado openfortivpn en PATH.\n' >&2
+    exit 1
+fi
+
+OPENFORTIVPN="$(readlink -f "$OPENFORTIVPN")"
+
+case "$OPENFORTIVPN" in
+    /usr/local/bin/openfortivpn|/usr/bin/openfortivpn)
+        ;;
+    *)
+        printf 'Ruta de openfortivpn no autorizada: %s\n' "$OPENFORTIVPN" >&2
+        printf 'Rutas admitidas: /usr/local/bin/openfortivpn y /usr/bin/openfortivpn\n' >&2
+        exit 1
+        ;;
+esac
+
+TMPDIR="$(mktemp -d)"
+FIFO="$TMPDIR/vpn.fifo"
+mkfifo "$FIFO"
+
+cleanup() {
+    trap - EXIT INT TERM
+
+    if [[ -n "${VPN_PID:-}" ]] && kill -0 "$VPN_PID" 2>/dev/null; then
+        kill -INT "$VPN_PID" 2>/dev/null || true
+        wait "$VPN_PID" 2>/dev/null || true
+    fi
+
+    rm -rf "$TMPDIR"
+}
+
+trap cleanup EXIT INT TERM
+
+stdbuf -oL -eL sudo -n "$OPENFORTIVPN" \
+    -c "$CONFIG" \
+    --saml-login >"$FIFO" 2>&1 &
+
+VPN_PID=$!
+
+while IFS= read -r line; do
+    printf '%s\n' "$line"
+
+    if [[ "$line" =~ Authenticate\ at\ \'(https?://[^\']+)\' ]]; then
+        saml_url="${BASH_REMATCH[1]}"
+        printf 'Abriendo navegador en %s\n' "$saml_url"
+        xdg-open "$saml_url" >/dev/null 2>&1 &
+    fi
+done <"$FIFO"
+
+wait "$VPN_PID"

@@ -1,0 +1,37 @@
+#!/bin/sh
+set -e
+
+GROUP="openfortivpn-saml"
+SUDOERS_FILE="/etc/sudoers.d/openfortivpn-saml.sudoers"
+
+if ! getent group "$GROUP" >/dev/null; then
+    addgroup --system "$GROUP"
+fi
+
+chmod 0440 "$SUDOERS_FILE"
+
+if command -v visudo >/dev/null 2>&1; then
+    visudo -cf "$SUDOERS_FILE"
+fi
+
+if ! command -v openfortivpn >/dev/null 2>&1; then
+    echo
+    echo "AVISO: no se ha encontrado openfortivpn en PATH."
+    echo "Instálalo antes de utilizar el lanzador."
+fi
+
+echo
+echo "openfortivpn-saml-launcher instalado."
+echo
+echo "Ejecuta como usuario normal:"
+echo
+echo "  openfortivpn-saml-setup"
+echo
+echo "Después de cerrar sesión y volver a entrar, ejecuta:"
+echo
+echo "  systemctl --user daemon-reload"
+echo
+
+#DEBHELPER#
+
+exit 0
