@@ -9,3 +9,6 @@ debian/files
 *.deb
 *.buildinfo
 *.changes
+
+debian/*.debhelper
+debian/*.substvars

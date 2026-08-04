@@ -163,12 +163,6 @@ network-vpn-symbolic
 
 ### Result
 
-Replace the image below with a screenshot of the finished toggle.
-
-```text
-docs/images/quick-settings-toggle.png
-```
-
 ![GNOME Quick Settings Toggle](docs/images/quick-settings-toggle.png)
 
 ## Architecture

@@ -163,12 +163,6 @@ network-vpn-symbolic
 
 ### Resultado
 
-Sustituir la imagen siguiente por una captura del interruptor ya configurado.
-
-```text
-docs/images/quick-settings-toggle.png
-```
-
 ![Interruptor VPN en los ajustes rápidos de GNOME](docs/images/quick-settings-toggle.png)
 
 ## Arquitectura
