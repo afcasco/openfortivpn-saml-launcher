@@ -161,10 +161,6 @@ Leave this field empty.
 network-vpn-symbolic
 ```
 
-### Result
-
-![GNOME Quick Settings Toggle](docs/images/quick-settings-toggle.png)
-
 ## Architecture
 
 ```

@@ -161,10 +161,6 @@ Dejar este campo vacío.
 network-vpn-symbolic
 ```
 
-### Resultado
-
-![Interruptor VPN en los ajustes rápidos de GNOME](docs/images/quick-settings-toggle.png)
-
 ## Arquitectura
 
 ```text
