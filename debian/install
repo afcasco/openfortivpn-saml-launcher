@@ -2,4 +2,3 @@ src/openfortivpn-saml          usr/bin
 src/vpn-toggle                 usr/bin
 src/openfortivpn-saml-setup    usr/bin
 src/openfortivpn.service       usr/lib/systemd/user
-src/openfortivpn-saml.sudoers  etc/sudoers.d

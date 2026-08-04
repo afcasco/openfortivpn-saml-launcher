@@ -2,7 +2,7 @@
 set -e
 
 GROUP="openfortivpn-saml"
-SUDOERS_FILE="/etc/sudoers.d/openfortivpn-saml.sudoers"
+SUDOERS_FILE="/etc/sudoers.d/openfortivpn-saml"
 
 if ! getent group "$GROUP" >/dev/null; then
     addgroup --system "$GROUP"

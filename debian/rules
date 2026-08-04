@@ -2,3 +2,9 @@
 
 %:
 	dh $@
+
+override_dh_install:
+	dh_install
+	install -D -m 0440 \
+		src/openfortivpn-saml-sudoers \
+		debian/openfortivpn-saml-launcher/etc/sudoers.d/openfortivpn-saml
